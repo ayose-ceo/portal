@@ -3,6 +3,8 @@
 Cada cambio o instalación nueva en el portal se apunta aquí (fecha · qué · por qué).
 
 ## 2026-12-03
+- **Plex** instalado en Docker (`~/plex`, puerto 32400). Biblioteca en `~/media` (`/data` dentro del contenedor). Tarjeta en el portal (icono `play`).
+- Disco nuevo de 100 GB (`/dev/sdb`) conectado; pendiente de formatear y montar en `~/media`.
 - **Nextcloud 34** instalado en Docker (`~/nextcloud`, puerto 8081): app + cron + Postgres 16 + Redis. Cron en segundo plano, región ES, ventana de mantenimiento 03:00, app «almacenamiento externo» activada.
 - **Syncthing** instalado en Docker (`~/syncthing`, panel 8384, sincronización 22000, descubrimiento 21027/udp). Carpeta de datos `~/sync`. Panel protegido con usuario/contraseña (`~/syncthing/credenciales.txt`).
 - Portal: tarjetas de Nextcloud y Syncthing en `services.json`; iconos `cloud` y `sync` en `web/app.js`.

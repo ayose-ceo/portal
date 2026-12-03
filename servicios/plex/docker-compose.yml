@@ -1,0 +1,29 @@
+# Plex — servidor de películas, series y música — http://IP:32400/web
+# Arrancar: docker compose up -d   ·   Parar: docker compose down   ·   Logs: docker compose logs -f
+# Biblioteca (tus archivos): ~/media  →  dentro de Plex: /data
+#   ~/media/Peliculas  ~/media/Series  ~/media/Musica
+services:
+  plex:
+    image: plexinc/pms-docker:latest
+    container_name: plex
+    hostname: servidor
+    environment:
+      TZ: Atlantic/Canary
+      PLEX_UID: "1000"
+      PLEX_GID: "1000"
+      ADVERTISE_IP: "http://192.168.1.172:32400/"
+      ALLOWED_NETWORKS: "192.168.1.0/255.255.255.0,172.16.0.0/255.240.0.0"
+    ports:
+      - "0.0.0.0:32400:32400/tcp"   # Plex (web y apps)
+      - "0.0.0.0:32469:32469/tcp"   # Plex para dispositivos DLNA/Cast
+      - "0.0.0.0:1900:1900/udp"     # descubrimiento DLNA
+      - "0.0.0.0:32410:32410/udp"   # descubrimiento GDM
+    volumes:
+      - ./config:/config
+      - ./transcode:/transcode
+      - /home/evo7/media:/data
+    restart: unless-stopped
+    mem_limit: 1536m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }

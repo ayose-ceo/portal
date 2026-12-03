@@ -38,6 +38,15 @@
       "accent": "#0891d1"
     },
     {
+      "id": "plex",
+      "name": "Plex",
+      "description": "Películas, series y música",
+      "url": "http://{host}:32400/web",
+      "check": "http://127.0.0.1:32400/web/index.html",
+      "icon": "play",
+      "accent": "#e5a00d"
+    },
+    {
       "id": "portal",
       "name": "Portal",
       "description": "Esta página de inicio",

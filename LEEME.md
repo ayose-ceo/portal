@@ -77,3 +77,11 @@ Los contenedores Docker se detectan automáticamente.
 - Puertos: 8384 panel · 22000 tcp/udp sincronización · 21027/udp descubrimiento en la LAN
 - Emparejar un equipo: instala Syncthing en él → en el panel del servidor «Añadir dispositivo remoto» con su ID → acepta en ambos lados → comparte una carpeta (ruta en el servidor dentro de `/var/syncthing/sync/...`).
 - Comandos: `cd ~/syncthing && docker compose up -d` · `docker compose logs -f`
+
+## Plex (películas, series y música)
+- Web: **http://192.168.1.172:32400/web** · Carpeta del compose: `~/plex` (copia en `servicios/plex/`).
+- Tus archivos: `~/media` (dentro de Plex: `/data`). Carpetas: `Peliculas`, `Series`, `Musica`. Si usas el disco nuevo de 100 GB, `~/media` es ese disco (ver CHANGELOG).
+- Primer uso: abre la web, inicia sesión con tu cuenta de Plex, y crea las bibliotecas apuntando a `/data/Peliculas`, `/data/Series`, `/data/Musica`.
+- Cómo funciona: Plex escanea tus carpetas, descarga carátulas e información, y la app de Plex (móvil, TV, PC) reproduce el contenido desde el servidor. Si el dispositivo no soporta el formato, Plex lo convierte al vuelo (transcodifica), usando `~/plex/transcode`.
+- Comandos: `cd ~/plex && docker compose up -d` · `docker compose logs -f`
+- Recursos: usa hasta 1,5 GB de RAM. La conversión en vivo consume CPU; evítala eligiendo formatos compatibles (MP4 con H.264).

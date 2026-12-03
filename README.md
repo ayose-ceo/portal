@@ -47,4 +47,5 @@ Añadir al cron (`crontab -e`):
 - **n8n** — `:5678` (carpeta `~/n8n`)
 - **Docmost (Notion)** — `:3000` (carpeta `~/docmost`)
 - **Nextcloud** — `:8081` (carpeta `~/nextcloud`)
+- **Plex** — `:32400` (carpeta `~/plex`, biblioteca `~/media`)
 - **Syncthing** — `:8384` (carpeta `~/syncthing`, datos en `~/sync`)
