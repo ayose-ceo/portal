@@ -1,0 +1,64 @@
+{
+  "_ayuda": "Añade aquí tus webs. {host} se sustituye por la IP/nombre con el que abres el portal. 'check' es la URL que comprueba el servidor.",
+  "apps": [
+    {
+      "id": "docmost",
+      "name": "Notion",
+      "description": "Documentos, wiki y bases de datos (Docmost)",
+      "url": "http://{host}:3000",
+      "check": "http://127.0.0.1:3000/api/health",
+      "icon": "doc",
+      "accent": "#6c63ff"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "description": "Automatizaciones y flujos de trabajo",
+      "url": "http://{host}:5678",
+      "check": "http://127.0.0.1:5678/healthz",
+      "icon": "workflow",
+      "accent": "#ff6d5a"
+    },
+    {
+      "id": "portal",
+      "name": "Portal",
+      "description": "Esta página de inicio",
+      "url": "http://{host}:8080",
+      "check": "http://127.0.0.1:8080/",
+      "icon": "home",
+      "accent": "#3ddc97"
+    }
+  ],
+  "systemd": [
+    {
+      "unit": "docker",
+      "name": "Docker",
+      "description": "Motor de contenedores"
+    },
+    {
+      "unit": "ssh",
+      "name": "SSH",
+      "description": "Acceso remoto"
+    },
+    {
+      "unit": "cron",
+      "name": "Cron",
+      "description": "Tareas programadas (backups)"
+    },
+    {
+      "unit": "chrony",
+      "name": "Chrony",
+      "description": "Sincronización horaria"
+    },
+    {
+      "unit": "systemd-resolved",
+      "name": "DNS",
+      "description": "Resolución de nombres (Google DNS)"
+    },
+    {
+      "unit": "unattended-upgrades",
+      "name": "Actualizaciones",
+      "description": "Parches de seguridad automáticos"
+    }
+  ]
+}

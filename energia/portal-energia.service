@@ -1,0 +1,25 @@
+[Unit]
+Description=Portal: reiniciar/apagar el servidor con PIN
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/portal-energia
+Restart=on-failure
+RestartSec=5
+# Endurecimiento: solo puede leer el sistema, sin acceso a /home, sin escribir nada
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

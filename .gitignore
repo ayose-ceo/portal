@@ -1,0 +1,19 @@
+# Secretos (NUNCA subir)
+chat.env
+*.env
+!*.env.example
+
+# Datos generados en ejecución
+web/status.json
+web/status.json.tmp
+*.tmp
+collector/error.log
+*.log
+
+# Copias de seguridad locales
+*.bak
+*.bak-*
+
+# Python
+__pycache__/
+*.pyc

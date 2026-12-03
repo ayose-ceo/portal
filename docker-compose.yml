@@ -1,0 +1,48 @@
+# Portal de inicio del servidor — http://IP:8080
+# Arrancar: docker compose up -d   ·   Parar: docker compose down
+# Tras editar chat.env:  docker compose up -d chat
+services:
+  portal:
+    image: nginx:alpine
+    container_name: portal
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  chat:
+    build: ./chat
+    image: portal-chat:latest
+    container_name: portal-chat
+    restart: unless-stopped
+    env_file: ./chat.env                 # CLAUDE_CODE_OAUTH_TOKEN o ANTHROPIC_API_KEY (privado)
+    environment:
+      STATUS_FILE: /data/status.json
+      TZ: Atlantic/Canary
+      CLAUDE_CONFIG_DIR: /tmp/claude-config   # config temporal de Claude Code (se borra al reiniciar)
+    volumes:
+      - ./web:/data:ro     # carpeta (no el archivo): status.json se reemplaza en cada pasada
+    tmpfs:
+      - /tmp:size=64m
+    # Sin puertos publicados: solo se llega a través de nginx (/api/)
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+# Red fija: el servicio de reinicio/apagado escucha en la puerta de enlace 172.19.0.1
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
+          gateway: 172.19.0.1
