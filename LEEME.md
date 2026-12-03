@@ -72,6 +72,8 @@ Los contenedores Docker se detectan automáticamente.
 - Panel: **http://192.168.1.172:8384** · usuario y contraseña en `~/syncthing/credenciales.txt` → `cat ~/syncthing/credenciales.txt`
 - Carpeta sincronizada en el servidor: **`~/sync`** (en el panel se llama `/var/syncthing/sync`)
 - Configuración y claves del dispositivo: `~/syncthing/config` (privado). Copia del compose en `servicios/syncthing/`.
+- Carpeta por defecto para carpetas nuevas o aceptadas: `/var/syncthing/sync` (= `~/sync`). Si al aceptar una carpeta la ruta no empieza por `/var/syncthing/sync/`, cámbiala: fuera de ahí los archivos se pierden al recrear el contenedor.
+- En iPhone no hay app oficial (para el móvil usa Nextcloud). Syncthing es para PCs/Mac/Android.
 - Puertos: 8384 panel · 22000 tcp/udp sincronización · 21027/udp descubrimiento en la LAN
 - Emparejar un equipo: instala Syncthing en él → en el panel del servidor «Añadir dispositivo remoto» con su ID → acepta en ambos lados → comparte una carpeta (ruta en el servidor dentro de `/var/syncthing/sync/...`).
 - Comandos: `cd ~/syncthing && docker compose up -d` · `docker compose logs -f`

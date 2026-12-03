@@ -8,6 +8,7 @@ Cada cambio o instalación nueva en el portal se apunta aquí (fecha · qué · 
 - Portal: tarjetas de Nextcloud y Syncthing en `services.json`; iconos `cloud` y `sync` en `web/app.js`.
 - Nueva carpeta `servicios/` con copias de referencia de los compose (Nextcloud, Syncthing, Docmost) y `.env.example` sin secretos.
 - LEEME y README actualizados.
+- Syncthing: ruta por defecto de carpetas = `/var/syncthing/sync` (para que lo compartido quede en `~/sync`).
 - Repositorio creado en GitHub; `.gitignore` para excluir secretos y archivos generados; `chat.env.example`.
 - Docmost («Notion») añadido a `services.json` con icono `doc` en `web/app.js`.
 
