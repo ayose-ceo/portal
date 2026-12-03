@@ -17,6 +17,7 @@ Página de inicio del servidor casero (Ubuntu + Docker): muestra las apps y serv
 | `chat/` | Backend del chat de la mascota (Python + Claude Code) |
 | `energia/` | Servicio systemd `portal-energia` (reiniciar/apagar con PIN) |
 | `mascota/` | Imagen original y scripts para generar los PNG de la mascota |
+| `servicios/` | Copias de referencia de los compose de Nextcloud, Syncthing y Docmost |
 | `poner-token.sh` | Guarda el token de Claude en `chat.env` y reinicia el chat |
 
 ## Instalación desde cero
@@ -45,3 +46,5 @@ Añadir al cron (`crontab -e`):
 
 - **n8n** — `:5678` (carpeta `~/n8n`)
 - **Docmost (Notion)** — `:3000` (carpeta `~/docmost`)
+- **Nextcloud** — `:8081` (carpeta `~/nextcloud`)
+- **Syncthing** — `:8384` (carpeta `~/syncthing`, datos en `~/sync`)

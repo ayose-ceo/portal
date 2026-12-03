@@ -20,6 +20,24 @@
       "accent": "#ff6d5a"
     },
     {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "description": "Tu nube: archivos, fotos y calendario",
+      "url": "http://{host}:8081",
+      "check": "http://127.0.0.1:8081/status.php",
+      "icon": "cloud",
+      "accent": "#0082c9"
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "description": "Sincroniza carpetas entre tus equipos",
+      "url": "http://{host}:8384",
+      "check": "http://127.0.0.1:8384/rest/noauth/health",
+      "icon": "sync",
+      "accent": "#0891d1"
+    },
+    {
       "id": "portal",
       "name": "Portal",
       "description": "Esta página de inicio",

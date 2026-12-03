@@ -1,0 +1,59 @@
+services:
+  docmost:
+    image: docmost/docmost:latest
+    container_name: docmost
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      APP_URL: ${APP_URL}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: postgresql://docmost:${DB_PASS}@db:5432/docmost?schema=public
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "0.0.0.0:3000:3000"
+    restart: unless-stopped
+    volumes:
+      - docmost_storage:/app/data/storage
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  db:
+    image: postgres:16-alpine
+    container_name: docmost-db
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: ${DB_PASS}
+    restart: unless-stopped
+    volumes:
+      - docmost_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docmost -d docmost"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: docmost-redis
+    restart: unless-stopped
+    volumes:
+      - docmost_redis:/data
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  docmost_storage:
+  docmost_db:
+  docmost_redis:

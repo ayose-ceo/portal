@@ -16,7 +16,7 @@ Edita `services.json` → sección `apps`:
   "url": "http://{host}:3000", "check": "http://127.0.0.1:3000/",
   "icon": "globe", "accent": "#f2a33a" }
 ```
-Iconos: `workflow`, `shop`, `home`, `globe`. Aparece sola en ≤15 s.
+Iconos: `workflow`, `shop`, `home`, `globe`, `doc`, `cloud`, `sync`. Aparece sola en ≤15 s.
 Los contenedores Docker se detectan automáticamente.
 
 ## Comandos (desde ~/portal)
@@ -57,3 +57,21 @@ Los contenedores Docker se detectan automáticamente.
 - Primer uso: abre la URL y crea la cuenta de propietario y el espacio de trabajo.
 - Comandos: `cd ~/docmost && docker compose up -d` · `docker compose logs -f docmost` · `docker compose down`
 - En el portal se muestra desde `services.json` (app `docmost`; icono `doc` añadido en `web/app.js`).
+
+## Nextcloud (nube de archivos)
+- URL: **http://192.168.1.172:8081** · usuario `admin`, contraseña en `~/nextcloud/.env` (`NC_ADMIN_PASS`) → `grep NC_ADMIN_PASS ~/nextcloud/.env`
+- Carpeta: `~/nextcloud` (`docker-compose.yml` y `.env` con secretos, permisos 600). Copia del compose en `servicios/nextcloud/`.
+- Contenedores: `nextcloud` (app, Apache), `nextcloud-cron` (tareas cada 5 min), `nextcloud-db` (Postgres 16), `nextcloud-redis`
+- Datos persistentes: volúmenes `nextcloud_html` (incluye los archivos subidos), `nextcloud_db`, `nextcloud_redis`
+- En el móvil/PC: app oficial de Nextcloud → servidor `http://192.168.1.172:8081`
+- Comandos: `cd ~/nextcloud && docker compose up -d` · `docker compose logs -f app` · administración: `docker exec -u www-data nextcloud php occ <comando>`
+- Actualizar: `cd ~/nextcloud && docker compose pull && docker compose up -d` (de versión en versión; no saltar dos grandes)
+- Ojo: el disco del servidor es pequeño (~8 GB libres al instalar). Vigila el espacio en el portal.
+
+## Syncthing (sincronizar carpetas entre equipos)
+- Panel: **http://192.168.1.172:8384** · usuario y contraseña en `~/syncthing/credenciales.txt` → `cat ~/syncthing/credenciales.txt`
+- Carpeta sincronizada en el servidor: **`~/sync`** (en el panel se llama `/var/syncthing/sync`)
+- Configuración y claves del dispositivo: `~/syncthing/config` (privado). Copia del compose en `servicios/syncthing/`.
+- Puertos: 8384 panel · 22000 tcp/udp sincronización · 21027/udp descubrimiento en la LAN
+- Emparejar un equipo: instala Syncthing en él → en el panel del servidor «Añadir dispositivo remoto» con su ID → acepta en ambos lados → comparte una carpeta (ruta en el servidor dentro de `/var/syncthing/sync/...`).
+- Comandos: `cd ~/syncthing && docker compose up -d` · `docker compose logs -f`

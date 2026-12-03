@@ -3,6 +3,11 @@
 Cada cambio o instalación nueva en el portal se apunta aquí (fecha · qué · por qué).
 
 ## 2026-12-03
+- **Nextcloud 34** instalado en Docker (`~/nextcloud`, puerto 8081): app + cron + Postgres 16 + Redis. Cron en segundo plano, región ES, ventana de mantenimiento 03:00, app «almacenamiento externo» activada.
+- **Syncthing** instalado en Docker (`~/syncthing`, panel 8384, sincronización 22000, descubrimiento 21027/udp). Carpeta de datos `~/sync`. Panel protegido con usuario/contraseña (`~/syncthing/credenciales.txt`).
+- Portal: tarjetas de Nextcloud y Syncthing en `services.json`; iconos `cloud` y `sync` en `web/app.js`.
+- Nueva carpeta `servicios/` con copias de referencia de los compose (Nextcloud, Syncthing, Docmost) y `.env.example` sin secretos.
+- LEEME y README actualizados.
 - Repositorio creado en GitHub; `.gitignore` para excluir secretos y archivos generados; `chat.env.example`.
 - Docmost («Notion») añadido a `services.json` con icono `doc` en `web/app.js`.
 

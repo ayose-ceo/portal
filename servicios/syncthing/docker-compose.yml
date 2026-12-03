@@ -1,0 +1,31 @@
+# Syncthing — sincroniza carpetas entre equipos (sin nube) — panel: http://IP:8384
+# Arrancar: docker compose up -d   ·   Parar: docker compose down   ·   Logs: docker compose logs -f
+# Archivos sincronizados: ~/sync (dentro del contenedor: /var/syncthing/sync)
+# Configuración y claves del dispositivo: ./config (privado, no subir)
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    hostname: servidor
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Atlantic/Canary
+    volumes:
+      - ./config:/var/syncthing/config
+      - /home/evo7/sync:/var/syncthing/sync
+    ports:
+      - "0.0.0.0:8384:8384"     # panel web
+      - "0.0.0.0:22000:22000/tcp" # sincronización
+      - "0.0.0.0:22000:22000/udp" # sincronización (QUIC)
+      - "0.0.0.0:21027:21027/udp" # descubrimiento en la red local
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK || exit 1
+      interval: 1m
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }

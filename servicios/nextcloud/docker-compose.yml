@@ -1,0 +1,81 @@
+# Nextcloud — archivos en la nube propia — http://IP:8081
+# Arrancar: docker compose up -d   ·   Parar: docker compose down   ·   Logs: docker compose logs -f app
+# Secretos en .env (permisos 600). Usuario admin y su contraseña: NC_ADMIN_USER / NC_ADMIN_PASS
+services:
+  app:
+    image: nextcloud:stable-apache
+    container_name: nextcloud
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${DB_PASS}
+      REDIS_HOST: redis
+      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASS}
+      NEXTCLOUD_TRUSTED_DOMAINS: "${NC_HOST} localhost 127.0.0.1"
+      OVERWRITEPROTOCOL: http
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 4G
+      TZ: Atlantic/Canary
+    ports:
+      - "0.0.0.0:8081:80"
+    volumes:
+      - nextcloud_html:/var/www/html
+    restart: unless-stopped
+    mem_limit: 1g
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  cron:
+    image: nextcloud:stable-apache
+    container_name: nextcloud-cron
+    entrypoint: /cron.sh
+    depends_on: [app]
+    volumes:
+      - nextcloud_html:/var/www/html
+    restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  db:
+    image: postgres:16-alpine
+    container_name: nextcloud-db
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes:
+      - nextcloud_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextcloud -d nextcloud"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: nextcloud-redis
+    volumes:
+      - nextcloud_redis:/data
+    restart: unless-stopped
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  nextcloud_html:
+  nextcloud_db:
+  nextcloud_redis:
